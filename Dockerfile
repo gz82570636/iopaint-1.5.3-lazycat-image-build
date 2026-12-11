@@ -25,7 +25,11 @@ RUN python -m pip install --no-cache-dir --upgrade pip && \
       --index-url https://download.pytorch.org/whl/cpu
 
 COPY requirements-lock.txt /tmp/requirements-lock.txt
-RUN python -m pip install --no-cache-dir -r /tmp/requirements-lock.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements-lock.txt && \
+    python -m pip install --no-cache-dir \
+      numpy==1.26.4 opencv-python-headless==4.10.0.84 \
+      rembg==2.0.59 onnxruntime==1.20.1 && \
+    python -c 'import rembg, onnxruntime; print("RemoveBG dependencies ready")'
 
 COPY IOPaint-1.5.3-py3-none-any.whl /tmp/IOPaint-1.5.3-py3-none-any.whl
 RUN echo "ebb158ffa916b1b708ab1edf7fb675ef1ccec055ff980c4212cd66ca8699f172  /tmp/IOPaint-1.5.3-py3-none-any.whl" | sha256sum -c - && \

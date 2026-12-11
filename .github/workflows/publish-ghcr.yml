@@ -34,6 +34,6 @@ jobs:
           platforms: linux/amd64
           push: true
           provenance: false
-          tags: ghcr.io/${{ github.repository_owner }}/iopaint-chenlab:1.5.3
+          tags: ghcr.io/${{ github.repository_owner }}/iopaint-chenlab:1.5.3-rembg
           build-args: |
             IMAGE_SOURCE=https://github.com/${{ github.repository }}
